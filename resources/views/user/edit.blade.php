@@ -120,7 +120,7 @@
 <body>
 
     <!-- ORIGINAL CODE: USER EDIT INFORMATION -->
-    <h1>Edit user: </h1> {{ $studentid }}
+    <!-- <h1>Edit user: </h1> -->
 
     <button type="button" class="btn btn-primary">
         RAAAAAAAAAAAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH

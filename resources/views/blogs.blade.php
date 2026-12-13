@@ -61,107 +61,106 @@
     <div class="tab-content" id="myTabContent">
 
         <!-- USERS TAB -->
-        <div class="tab-pane fade show active p-3"
-            id="home-tab-pane"
-            role="tabpanel"
-            aria-labelledby="home-tab"
-            tabindex="0">
+<div class="tab-pane fade show active p-3"
+    id="home-tab-pane"
+    role="tabpanel"
+    aria-labelledby="home-tab">
 
-            <!-- User Form -->
-            <form method="POST" action="{{ route('blog.user.store') }}">
-            @csrf
+    <!-- User Form -->
+    <form method="POST" action="{{ route('blog.user.store') }}">
+        @csrf
 
-                <div class="row g-3 align-items-end">
+        <div class="row g-3 align-items-end">
 
-                    <!-- Name -->
-                    <div class="col-md-5">
-                        <label for=""
-                            class="form-label">
-                            Name
-                        </label>
+            <div class="col-md-5">
+                <label for="name" class="form-label">Name</label>
+                <input type="text"
+                    class="form-control"
+                    id="name"
+                    name="name"
+                    required>
+            </div>
 
-                        <input type="text"
-                            class="form-control"
-                            id="name"
-                            value=""
-                            name="name"
-                            required>
-                    </div>
+            <div class="col-md-5">
+                <label for="email" class="form-label">Email</label>
+                <input type="email"
+                    class="form-control"
+                    id="email"
+                    name="email"
+                    placeholder="Enter email"
+                    required>
+            </div>
 
-                    <!-- Email -->
-                    <div class="col-md-5">
-                        <label for="validationCustomUsername"
-                            class="form-label">
-                            Email
-                        </label>
+            <div class="col-md-5">
+                <label for="statuses" class="form-label">Status</label>
+                <select class="form-control" id="statuses" name="statuses" required>
+                    <option value="" selected disabled>Choose Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
 
-                        <div class="input-group">
-                            <span class="input-group-text">@</span>
-
-                            <input type="email"
-                                class="form-control"
-                                id="email"
-                                placeholder="Enter email"
-                                value=""
-                                name="email"
-                                required>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3">
-                        <label for="status" class="form-label">Status</label>
-                        <select class="form-control" id="status" name="status" required>
-                            @foreach ($status as $status)
-                                <option value="{{ $status->id }}">{{ $status->display_name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <!-- Submit -->
-                    <div class="col-md-2">
-                        <button class="btn-solid theme-primary w-100"
-                            type="submit">
-                            Save User
-                        </button>
-                    </div>
-
-                </div>
-
-            </form>
-
-            <!-- Users Table -->
-            <table class="table mt-4">
-
-                <thead>
-                    <tr>
-                        <th scope="col">Name</th>
-                        <th scope="col">Email</th>
-                        <th scope="col">Blogs</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                @forelse ($users as $user)    
-                    <tr>
-                            <td>{{ $user->name }}</td>
-                            <td>{{ $user->email }}</td>
-                            <td>{{ $user->blogs_count }}</td>
-                            <td>
-                                <a href="#">Edit</a>
-                                <a href="#">Delete</a>
-                            </td>
-                    </tr>
-
-                @empty
-                    <tr>
-                        <td colspan="4">No users found.</td>
-                    </tr>
-                @endforelse
-                </tbody>
-
-            </table>
+            <div class="col-md-2">
+                <button class="btn-solid theme-primary w-100" type="submit">
+                    Save User
+                </button>
+            </div>
 
         </div>
+    </form>
+
+    <!-- Users Table -->
+    <form method="GET" action="{{ route('blog.index') }}" class="mt-3">
+        <div class="input-group mb-3">
+            <input type="text"
+                class="form-control"
+                name="q"
+                placeholder="Search users by name or email"
+                value="{{ request('q') }}">
+
+             <select class="form-select" name="statuses">
+                <option value="">All Statuses</option>
+                <option value="active" {{ request('statuses') == 'active' ? 'selected' : '' }}>Active</option>
+                <option value="inactive" {{ request('statuses') == 'inactive' ? 'selected' : '' }}>Inactive</option>
+            </select>
+
+            <button class="btn btn-outline-secondary" type="submit">Filter</button>
+            <a href="{{ route('blog.index')}}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </form>
+
+    <table class="table mt-4">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Blogs</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @forelse ($users as $user)
+                <tr>
+                    <td>{{ $user->name }}</td>
+                    <td>{{ $user->email }}</td>
+                    <td>{{ $user->statuses }}</td>
+                    <td>{{ $user->blogs_count }} blogs</td>
+                    <td>
+                        <a href="{{ route('user.edits', $user->id) }}">Edit</a>
+                        <a href="">Delete</a>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="5">No users found.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+
+</div>
 
         <!-- BLOGS TAB -->
         <div class="tab-pane fade p-3"
@@ -171,17 +170,37 @@
             tabindex="0">
 
             <h3>Blogs</h3>
+        <form method="GET" action="{{ route('blog.index') }}" class="mt-3">
+        <div class="input-group mb-3">
+                <input type="text"
+                    class="form-control"
+                    name="w"
+                    placeholder="Search blogs by title or description"
+                    value="{{ request('w') }}">
+
+                <input type="hidden" name="tab" value="blogs">
+                <button class="btn btn-outline-secondary" type="submit">Filter</button>
+                <a href="{{ route('blog.index')}}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+
             <div class="row g-3">
                 @forelse ($blogs as $blog)
                 <div class="col-md-4">
                 <div class="card h-100">
                 <div class="card-body">
-                    <h4 class="card-title">{{ $blog->title }}</h4>
+            <h4 class="card-title">
+                <a href="{{ route('blog.show', $blog->id) }}" class="stretched-link text-decoration-none text-dark">
+                        {{ $blog->title }}</h4>
+                </a>
+            </h4>
                     <p class="card-subtitle fg-3">By: {{ $blog->user->name }}</p>
                     <p class="card-subtitle fg-3">{{  $blog->description }}</p>
                     <p class="card-text">{{ $blog->body }}</p>
-                    <a href="#">Edit</a>
+                <div class="card-footer text-end position-relative" style="text-align: right; z-index: 2;">
+                    <a href="{{ route('blog.edit', $blog->id) }}">Edit</a>
                     <a href="#">Delete</a>
+                </div>
                 </div>
                 </div>
                 </div>
@@ -242,5 +261,11 @@
     </div>
 
 </div>
-
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (new URLSearchParams(window.location.search).get('tab') === 'blogs') {
+            document.querySelector('#profile-tab').click();
+        }
+    });
+</script>
 @endsection

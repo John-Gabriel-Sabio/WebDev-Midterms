@@ -15,7 +15,7 @@ class Users extends Model
     protected $fillable = [
         'name',
         'email',
-        'status',
+        'statuses',
     ];
 
     public function blogs(): HasMany

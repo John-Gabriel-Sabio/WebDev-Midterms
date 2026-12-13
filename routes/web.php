@@ -37,5 +37,15 @@ Route::post('/blogs', [BlogController::class, 'store'])->name('blog.store');
 Route::post('/blogs/users', [BlogController::class, 'storeUser'])
     ->name('blog.user.store');
 
+Route::get('/usersedits/{id}', [BlogController::class, 'editUser'])->name('user.edits');
+
+Route::put('/usersedits/{id}', [BlogController::class, 'updateUser'])->name('user.update');
+
+Route::get('/blogsedit/{id}', [BlogController::class, 'blogEdit'])->name('blog.edit');
+
+Route::get('/blogsshow/{id}', [blogController::class, 'blogsShow'])->name('blog.show');
+
+Route::put('/blogsedit/{id}', [BlogController::class, 'update'])->name('blog.update');
+
 Route::fallback([PageController::class, 'fallback']);
 
