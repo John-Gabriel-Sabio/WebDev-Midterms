@@ -9,9 +9,22 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('blogs', function (Blueprint $table) {
-            $table->string('title');
-            $table->text('description');
-            $table->foreignId('user_id')->constrained('users');
+            if (! Schema::hasColumn('blogs', 'title')) {
+                $table->string('title');
+            }
+            if (! Schema::hasColumn('blogs', 'description')) {
+                $table->text('description')->nullable();
+            }
+            if (! Schema::hasColumn('blogs', 'body')) {
+                $table->text('body')->nullable();
+            }
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('blogs', function (Blueprint $table) {
+            
         });
     }
 };

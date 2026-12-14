@@ -55,6 +55,10 @@
             </button>
         </li>
 
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('trash.index') }}">Trash</a>
+        </li>
+
     </ul>
 
     <!-- Tab Content -->
@@ -149,7 +153,12 @@
                     <td>{{ $user->blogs_count }} blogs</td>
                     <td>
                         <a href="{{ route('user.edits', $user->id) }}">Edit</a>
-                        <a href="">Delete</a>
+                        <a href="#" class="text-danger"
+                           data-bs-toggle="modal"
+                           data-bs-target="#deleteDialog"
+                           data-action="{{ route('user.destroy', $user->id) }}"
+                           data-title="Delete user?"
+                           data-message="{{ $user->name }} will be moved to Trash. It can be restored.">Delete</a>
                     </td>
                 </tr>
             @empty
@@ -189,17 +198,22 @@
                 <div class="col-md-4">
                 <div class="card h-100">
                 <div class="card-body">
-            <h4 class="card-title">
-                <a href="{{ route('blog.show', $blog->id) }}" class="stretched-link text-decoration-none text-dark">
-                        {{ $blog->title }}</h4>
-                </a>
-            </h4>
-                    <p class="card-subtitle fg-3">By: {{ $blog->user->name }}</p>
-                    <p class="card-subtitle fg-3">{{  $blog->description }}</p>
+                    <h4 class="card-title">
+                        <a href="{{ route('blog.show', $blog->id) }}" class="stretched-link text-decoration-none text-dark">
+                            {{ $blog->title }}
+                        </a>
+                    </h4>
+                    <p class="card-subtitle fg-3">By: {{ $blog->user?->name }}</p>
+                    <p class="card-subtitle fg-3">{{ $blog->description }}</p>
                     <p class="card-text">{{ $blog->body }}</p>
                 <div class="card-footer text-end position-relative" style="text-align: right; z-index: 2;">
                     <a href="{{ route('blog.edit', $blog->id) }}">Edit</a>
-                    <a href="#">Delete</a>
+                    <a href="#" class="text-danger"
+                       data-bs-toggle="modal"
+                       data-bs-target="#deleteDialog"
+                       data-action="{{ route('blog.destroy', $blog->id) }}"
+                       data-title="Delete blog?"
+                       data-message="{{ $blog->title }} will be moved to Trash. It can be restored.">Delete</a>
                 </div>
                 </div>
                 </div>

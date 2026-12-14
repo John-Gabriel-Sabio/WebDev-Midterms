@@ -5,9 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Users extends Model
 {
+    use SoftDeletes; 
     use HasFactory;
 
     protected $table = 'users';
@@ -16,10 +18,18 @@ class Users extends Model
         'name',
         'email',
         'statuses',
+        'password'
     ];
 
     public function blogs(): HasMany
     {
         return $this->hasMany(Blog::class, 'user_id');
+    }
+
+    protected static function booted(): void
+    {
+        static::forceDeleting(function ($user) {
+            $user->blogs()->withTrashed()->get()->each->forceDelete();
+        });
     }
 }
